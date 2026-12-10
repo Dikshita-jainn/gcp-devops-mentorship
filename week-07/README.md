@@ -50,3 +50,27 @@ Result: Successful.
 
 ### Learning
 Syntax validation does not guarantee correct runtime behaviour. An incorrect variable assignment can pass `bash -n` but fail during execution.
+
+## Task 3: Bash Functions
+
+### Scripts
+- `bash/functions-demo.sh`
+- `bash/health-functions.sh`
+- `bash/return-demo.sh`
+
+### Concepts learned
+- Functions are reusable blocks of commands.
+- A function executes when it is called.
+- `return 0` indicates success.
+- `return 1` indicates failure.
+- `return` ends the current function.
+- `exit` terminates the entire script.
+
+### Testing
+- All scripts passed `bash -n`.
+- `functions-demo.sh` printed `Hello!`.
+- `health-functions.sh` printed `Nginx is running`, exit code 0.
+- `return-demo.sh` continued after `return 0` and stopped after `exit 1`.
+
+### Result
+Successfully demonstrated Bash function definition, execution and return status handling.
