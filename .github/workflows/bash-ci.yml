@@ -1,0 +1,33 @@
+name: Bash CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Verify Bash environment
+        run: bash --version
+
+      - name: Validate Bash syntax
+        run: |
+          bash -n week-09/ci/file-check.sh
+          bash -n week-09/ci/test-file-check.sh
+
+      - name: Execute automated tests
+        run: bash week-09/ci/test-file-check.sh
