@@ -9,4 +9,15 @@ check_service() {
         return 1
     fi
 }
-check_service nginx
+FAILED=0
+for SERVICE_NAME in nginx ssh cron
+do
+   check_service "$SERVICE_NAME" || FAILED=1
+done
+if [ "$FAILED" -eq 0 ]; then
+    echo "Overall Status: HEALTHY"
+else
+    echo "Overall Status: UNHEALTHY"
+fi
+
+exit "$FAILED"
